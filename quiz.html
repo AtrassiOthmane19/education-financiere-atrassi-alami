@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Argent & Richesse | Présentation financière moderne</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+            color: #1a2c3e;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* custom container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header / hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1F5E3A, #2B9B5C, #1E3B2F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #2c4b3e;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        .authors-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,240,0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.3rem;
+            border-radius: 60px;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #1e3a2f;
+            border: 1px solid rgba(43,155,92,0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .authors-badge i {
+            color: #2B9B5C;
+            font-size: 1.1rem;
+        }
+
+        /* slide grid */
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 3rem;
+        }
+
+        /* card moderne */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.6rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(100, 116, 139, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 38px -16px rgba(0, 0, 0, 0.12);
+            border-color: rgba(43, 155, 92, 0.3);
+            background: white;
+        }
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.6rem;
+        }
+        .slide-num {
+            font-weight: 800;
+            background: #eef2ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #1f5e3a;
+        }
+        .author-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #2c4b3e;
+        }
+        .author-tag i {
+            font-size: 0.7rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0 0.75rem;
+            color: #0f2b22;
+        }
+        .card-content {
+            font-size: 0.95rem;
+            color: #2d3e4b;
+            line-height: 1.5;
+        }
+        .card-content ul {
+            padding-left: 1.2rem;
+            margin: 0.6rem 0;
+        }
+        .card-content li {
+            margin: 0.4rem 0;
+        }
+        .cashflow-diagram {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .flow-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .badge-actif { background: #dcfce7; color: #15803d; padding: 0.2rem 0.8rem; border-radius: 30px; font-weight: 600;}
+        .badge-passif { background: #ffe4e2; color: #b91c1c; padding: 0.2rem 0.8rem; border-radius: 30px; font-weight: 600;}
+
+        /* exercise + quiz sections */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1rem;
+            background: linear-gradient(120deg, #1f5e3a, #308a5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 5px solid #2B9B5C;
+            padding-left: 1rem;
+        }
+        .exercise-card, .quiz-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid #e9f0e6;
+        }
+        .budget-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+        }
+        .budget-input {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+        .budget-input label {
+            font-weight: 600;
+            width: 140px;
+        }
+        .budget-input input {
+            flex: 1;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        .budget-input input:focus {
+            border-color: #2B9B5C;
+            box-shadow: 0 0 0 2px rgba(43,155,92,0.2);
+        }
+        .result-budget {
+            background: #eef6ef;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 1.2rem;
+            font-weight: 600;
+        }
+        .quiz-question {
+            background: #f9fafb;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2B9B5C;
+        }
+        .quiz-question p {
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.5rem 0 0.2rem 1rem;
+        }
+        button {
+            background: #1e462f;
+            border: none;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background: #2B9B5C;
+            transform: scale(0.98);
+        }
+        .score-area {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: #e9f5eb;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #5c6b73;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .slides-grid { grid-template-columns: 1fr; }
+        }
+        .fa, .fas, .far { margin-right: 4px; }
+        hr { margin: 0.8rem 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header + auteurs -->
+    <div class="hero">
+        <h1>💰 Mentalité Riche ou Pauvre : Faites le test</h1>
+        <p>Maîtrisez les fondamentaux de l'éducation financière</p>
+        <div class="authors-badge">
+            <i class="fas fa-users"></i>
+            <span>Présenté par <strong>Othmane</strong> & <strong>Alae Eddine</strong></span>
+            <i class="fas fa-gem"></i>
+        </div>
+    </div>
+
+    <!-- Grille des 11 slides avec attribution -->
+    <div class="slides-grid">
+        <!-- Slide 1 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 1</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine</span></div>
+            <h3><i class="fas fa-coins"></i> Introduction – Argent & Richesse</h3>
+            <div class="card-content">L'argent est un outil d'échange, la richesse dépasse la simple monnaie. La richesse inclut les actifs, le temps libre, les compétences et les investissements. Une vraie richesse génère des revenus passifs et permet la liberté de choix.</div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 2</span><span class="author-tag"><i class="fas fa-user-pen"></i> Othmane</span></div>
+            <h3><i class="fas fa-scale-balanced"></i> Différence Argent vs Richesse</h3>
+            <div class="card-content"><strong>Argent :</strong> moyen de paiement, liquide, stock de valeur temporaire.<br><strong>Richesse :</strong> ensemble des actifs (immobilier, actions, entreprises) qui produisent des revenus. On peut perdre son argent, mais une vraie richesse bien investie perdure et croît.</div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 3</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine</span></div>
+            <h3><i class="fas fa-brain"></i> La mentalité financière</h3>
+            <div class="card-content">C’est l’état d’esprit qui détermine nos décisions financières. Mentalité orientée vers la croissance, l’apprentissage continu, la prise de risque calculée et l’optimisation des ressources. Croire qu’on peut s’enrichir en créant de la valeur.</div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 4</span><span class="author-tag"><i class="fas fa-user-pen"></i> Othmane</span></div>
+            <h3><i class="fas fa-people-arrows"></i> Mentalité pauvre vs Mentalité riche</h3>
+            <div class="card-content"><ul><li><strong>Pauvre :</strong> travaille pour l’argent, évite les risques, voit les obstacles.</li><li><strong>Riche :</strong> fait travailler l’argent, cherche les opportunités, investit dans l’éducation financière.</li><li>“Le riche achète des actifs, le pauvre n’a que des dépenses.”</li></ul></div>
+        </div>
+        <!-- Slide 5 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 5</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine</span></div>
+            <h3><i class="fas fa-chart-line"></i> Actif vs Passif</h3>
+            <div class="card-content"><strong>Actif :</strong> met de l’argent dans votre poche (loyers, dividendes, business).<br><strong>Passif :</strong> retire de l’argent de votre poche (crédit conso, voiture qui perd de la valeur, abonnements).<br>Objectif : accumuler des actifs, réduire les passifs.</div>
+        </div>
+        <!-- Slide 6 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 6</span><span class="author-tag"><i class="fas fa-user-pen"></i> Othmane</span></div>
+            <h3><i class="fas fa-heart"></i> Besoins vs Désirs</h3>
+            <div class="card-content"><strong>Besoins :</strong> nourriture, logement, santé, éducation de base.<br><strong>Désirs :</strong> loisirs, gadgets de luxe, vêtements de marque.<br>Prioriser les besoins, maîtriser les désirs pour épargner et investir.</div>
+        </div>
+        <!-- Slide 7 : Schéma cash flow -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 7</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine</span></div>
+            <h3><i class="fas fa-money-bill-trend-up"></i> Schéma de Cash Flow</h3>
+            <div class="card-content">
+                <div class="cashflow-diagram">
+                    <div class="flow-row"><span>💰 Revenus (salaire, actifs)</span> <i class="fas fa-arrow-right"></i> <span class="badge-actif"><i class="fas fa-chart-simple"></i> Achats d'actifs</span></div>
+                    <div class="flow-row"><span>🏭 Actifs (actions, locatif, business)</span> <i class="fas fa-arrow-right"></i> <span>Revenus passifs 🔁</span></div>
+                    <div class="flow-row"><span>📉 Passifs (crédits, dépenses fixes)</span> <i class="fas fa-arrow-right"></i> <span class="badge-passif">Sorties d'argent</span></div>
+                    <div style="font-size:0.8rem; margin-top:6px;">💡 Personne riche : les revenus des actifs financent le style de vie.</div>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 8 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 8</span><span class="author-tag"><i class="fas fa-user-pen"></i> Othmane</span></div>
+            <h3><i class="fas fa-calculator"></i> Gestion du budget personnel</h3>
+            <div class="card-content">Règle des 50/30/20 : 50% besoins, 30% envies, 20% épargne & investissements. Suivre ses dépenses, automatiser l’épargne, réviser mensuellement. Outils : applications, tableurs.</div>
+        </div>
+        <!-- Slide 9 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 9</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine</span></div>
+            <h3><i class="fas fa-mosque"></i> Vision islamique de l’argent</h3>
+            <div class="card-content">L’argent est un dépôt (amanah) d’Allah. Interdiction du riba (intérêt), des transactions douteuses (gharar). Obligation de la Zakat (2.5% de l’épargne). Investissement halal, éthique et équitable. L’argent doit circuler pour le bien commun.</div>
+        </div>
+        <!-- Slide 10 -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 10</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine & Othmane</span></div>
+            <h3><i class="fas fa-book-open"></i> Références & livres</h3>
+            <div class="card-content"><ul><li>« Père riche, père pauvre » – R. Kiyosaki</li><li>« L’homme le plus riche de Babylone » – G. Clason</li><li>« Psychologie de l’argent » – Morgan Housel</li><li>« Les principes de la finance islamique » – M. El Gamal</li><li>« The Millionaire Next Door »</li></ul></div>
+        </div>
+        <!-- Slide 11 : Exercice gestion budget preview (interactif en bas) -->
+        <div class="card">
+            <div class="slide-header"><span class="slide-num">Slide 11</span><span class="author-tag"><i class="fas fa-user-pen"></i> Alae Eddine & Othmane</span></div>
+            <h3><i class="fas fa-pen-ruler"></i> Exercice – Gestion du budget</h3>
+            <div class="card-content">Atelier interactif ci-dessous (section Budget). Simulez vos entrées/sorties, calculez votre épargne et appliquez la règle 50/30/20. Modifiez les montants pour équilibrer vos finances.</div>
+        </div>
+    </div>
+
+    <!-- Section Exercice Budget Interactif (concret slide 11) -->
+    <div class="section-title"><i class="fas fa-chart-pie"></i> Exercice budgétaire | Gérez vos finances</div>
+    <div class="exercise-card" id="budgetExercise">
+        <h3 style="margin-bottom: 1rem;">📊 Simulation budget personnel</h3>
+        <div class="budget-form">
+            <div class="budget-input"><label>💰 Revenu mensuel net (MAD/€/$)</label><input type="number" id="income" value="12000" step="500"></div>
+            <div class="budget-input"><label>🏠 Besoins (loyer, nourriture, factures)</label><input type="number" id="needs" value="4800" step="100"></div>
+            <div class="budget-input"><label>🎮 Désirs (loisirs, sorties, shopping)</label><input type="number" id="wants" value="3000" step="100"></div>
+            <div class="budget-input"><label>📈 Épargne / Investissement</label><input type="number" id="savings" value="2400" step="100"></div>
+            <button id="calcBudget"><i class="fas fa-calculator"></i> Calculer et analyser</button>
+            <div id="budgetResult" class="result-budget">💰 Cliquez pour évaluer votre budget</div>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.85rem; background: #f8fafc; padding: 0.8rem; border-radius: 1rem;">
+            <i class="fas fa-lightbulb"></i> <strong>Conseil :</strong> Idéalement 50% besoins, 30% désirs, 20% épargne. Ajustez pour éviter le déficit.
+        </div>
+    </div>
+
+    <!-- QUIZ : 10 questions sur le contenu des slides -->
+    <div class="section-title"><i class="fas fa-question-circle"></i> Quiz financier (10 questions)</div>
+    <div class="quiz-card" id="quizContainer">
+        <p style="margin-bottom: 1rem; font-weight: 500;">Testez vos connaissances sur l’argent, la mentalité, les actifs et la finance islamique.</p>
+        <div id="quizQuestions"></div>
+        <button id="submitQuiz"><i class="fas fa-check-double"></i> Voir mon score</button>
+        <div id="quizScore" class="score-area"></div>
+    </div>
+    <footer>
+        <i class="fas fa-graduation-cap"></i> Éducation financière moderne — Présentation par Othmane & Alae Eddine — Sources inspirées des principes de richesse durable.
+    </footer>
+</div>
+
+<script>
+    // 1) Budget exercice interactif
+    const incomeInput = document.getElementById('income');
+    const needsInput = document.getElementById('needs');
+    const wantsInput = document.getElementById('wants');
+    const savingsInput = document.getElementById('savings');
+    const calcBtn = document.getElementById('calcBudget');
+    const budgetResultDiv = document.getElementById('budgetResult');
+
+    function updateBudget() {
+        let income = parseFloat(incomeInput.value) || 0;
+        let needs = parseFloat(needsInput.value) || 0;
+        let wants = parseFloat(wantsInput.value) || 0;
+        let savings = parseFloat(savingsInput.value) || 0;
+        let totalExpenses = needs + wants + savings;
+        let reste = income - totalExpenses;
+        let needsPercent = income > 0 ? (needs / income * 100).toFixed(1) : 0;
+        let wantsPercent = income > 0 ? (wants / income * 100).toFixed(1) : 0;
+        let savingsPercent = income > 0 ? (savings / income * 100).toFixed(1) : 0;
+        let advice = "";
+        if (reste < 0) {
+            advice = `⚠️ Déficit de ${Math.abs(reste).toFixed(0)}. Réduisez les dépenses ou désirs.`;
+        } else if (reste > 0) {
+            advice = `✅ Excellent ! Vous avez un surplus de ${reste.toFixed(0)} que vous pouvez investir ou épargner davantage.`;
+        } else {
+            advice = `⚖️ Budget équilibré, pensez à renforcer l'épargne.`;
+        }
+        let status = `📊 Revenu: ${income.toFixed(0)} | Dépenses totales: ${totalExpenses.toFixed(0)} | Reste: ${reste.toFixed(0)}<br>
+                      🧾 Répartition: Besoins ${needsPercent}% / Désirs ${wantsPercent}% / Épargne ${savingsPercent}%.<br>
+                      💡 ${advice}`;
+        budgetResultDiv.innerHTML = status;
+    }
+
+    calcBtn.addEventListener('click', updateBudget);
+    // initial update
+    updateBudget();
+
+    // 2) Quiz : 10 questions en lien avec les slides
+    const questions = [
+        { text: "Quelle est la principale différence entre l'argent et la richesse ?", options: ["L'argent est physique, la richesse numérique", "L'argent est un outil d'échange, la richesse est l'accumulation d'actifs de valeur", "L'argent se dépense, la richesse se cache", "Aucune différence"], correct: 1 },
+        { text: "Selon la mentalité riche, on doit prioriser :", options: ["Acheter des passifs", "Économiser tout son argent sous le matelas", "Investir dans des actifs qui génèrent des revenus", "Travailler plus d'heures"], correct: 2 },
+        { text: "Un actif est quelque chose qui :", options: ["Retire de l'argent de votre poche", "Met de l'argent dans votre poche", "Est toujours un bien immobilier", "Est acheté à crédit"], correct: 1 },
+        { text: "Parmi ces exemples, lequel est un BESOIN (need) ?", options: ["Dernier smartphone", "Nourriture de base", "Vacances de luxe", "Voiture de sport"], correct: 1 },
+        { text: "Dans le schéma de cash flow d'une personne riche, les revenus proviennent principalement de :", options: ["Salaire uniquement", "Actifs (investissements)", "Héritage", "Prêts bancaires"], correct: 1 },
+        { text: "Quelle règle de budgétisation est souvent recommandée pour gérer son argent ?", options: ["80/10/10", "50/30/20", "70/20/10", "60/20/20"], correct: 1 },
+        { text: "Selon la vision islamique de l’argent, quel concept est strictement interdit ?", options: ["L'investissement immobilier", "Le Riba (intérêt/usure)", "Le commerce", "L'épargne"], correct: 1 },
+        { text: "Le livre 'Père riche, père pauvre' de Robert Kiyosaki enseigne principalement :", options: ["Comment devenir riche rapidement", "L'importance de l'éducation financière et des actifs", "Les techniques de trading", "La charité"], correct: 1 },
+        { text: "Un passif typique est :", options: ["Un prêt automobile", "Des actions versant des dividendes", "Une obligation d'État", "Un bien locatif rentable"], correct: 0 },
+        { text: "La Zakat dans l'Islam est :", options: ["Un impôt volontaire", "Une aumône obligatoire sur la richesse", "Un prêt sans intérêt", "Un placement financier"], correct: 1 }
+    ];
+
+    const quizDiv = document.getElementById('quizQuestions');
+    function renderQuiz() {
+        quizDiv.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const questionBlock = document.createElement('div');
+            questionBlock.className = 'quiz-question';
+            questionBlock.innerHTML = `<p><strong>${idx+1}. ${q.text}</strong></p>`;
+            q.options.forEach((opt, optIdx) => {
+                const radioId = `q${idx}_opt${optIdx}`;
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.innerHTML = `
+                    <input type="radio" name="q${idx}" value="${optIdx}" id="${radioId}">
+                    <label for="${radioId}">${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                `;
+                questionBlock.appendChild(optionDiv);
+            });
+            quizDiv.appendChild(questionBlock);
+        });
+    }
+    renderQuiz();
+
+    const submitQuizBtn = document.getElementById('submitQuiz');
+    const scoreDiv = document.getElementById('quizScore');
+
+    function calculateScore() {
+        let score = 0;
+        for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && parseInt(selected.value) === questions[i].correct) {
+                score++;
+            }
+        }
+        let message = `🎯 Votre score : ${score} / ${questions.length}. `;
+        if (score === 10) message += "Félicitations ! Expert financier ! 💎";
+        else if (score >= 7) message += "Très bonne compréhension ! Continuez à apprendre 📘";
+        else if (score >= 5) message += "Pas mal, révisez les bases des actifs et du cash flow 💪";
+        else message += "Revenez sur les slides, la liberté financière commence ici 🌱";
+        scoreDiv.innerHTML = message + `<br><i class="fas fa-redo-alt"></i> Vous pouvez refaire le quiz en changeant vos réponses.`;
+    }
+    submitQuizBtn.addEventListener('click', calculateScore);
+
+    // petite animation douce sur les cartes + initialiser aucun score par défaut
+    scoreDiv.innerHTML = "📝 Répondez aux 10 questions et validez votre compréhension.";
+</script>
+</body>
+</html>
